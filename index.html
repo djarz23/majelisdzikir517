@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Majelis Dzikir 517 - Kumpulan Doa & Dzikir</title>
+    <!-- Favicon / Logo di Title Bar Browser -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --bg-accent-soft: #ECFDF5;
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --border: #E2E8F0;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+            --arabic-size: 1.85rem;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0B1120;
+            --bg-card: #1E293B;
+            --bg-subtle: #0F172A;
+            --bg-accent-soft: rgba(16, 185, 129, 0.12);
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --accent: #10B981;
+            --accent-hover: #34D399;
+            --border: #334155;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            padding-bottom: 84px;
+        }
+
+        /* Header & Logo */
+        .app-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            background: var(--bg-subtle);
+        }
+
+        .app-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .app-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .theme-btn {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Quick Nav Pills */
+        .nav-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .nav-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-pill {
+            white-space: nowrap;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill:hover, .nav-pill:focus {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .section-divider {
+            margin: 28px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            scroll-margin-top: 120px;
+        }
+
+        .section-divider h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Prayer Card */
+        .doa-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .doa-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .doa-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--bg-accent-soft);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .doa-ref {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: var(--arabic-size);
+            line-height: 2.35;
+            text-align: right;
+            direction: rtl;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            word-spacing: 2px;
+        }
+
+        .latin {
+            font-size: 0.92rem;
+            font-style: italic;
+            color: var(--accent);
+            margin-bottom: 10px;
+            line-height: 1.65;
+            font-weight: 500;
+        }
+
+        .translation {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent);
+            line-height: 1.65;
+        }
+
+        /* Asmaul Husna Grid */
+        .asma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+            gap: 8px;
+            direction: rtl;
+            margin-top: 12px;
+        }
+
+        .asma-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--text-primary);
+        }
+
+        /* Special 3-column grid */
+        .triple-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .triple-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .triple-box .ar {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            line-height: 2;
+            margin-bottom: 4px;
+        }
+
+        .triple-box .lt {
+            font-size: 0.78rem;
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Utility Classes for Toggle */
+        body.hide-latin .latin { display: none; }
+        body.hide-trans .translation { display: none; }
+
+        /* Floating Bottom Control Bar */
+        .bottom-controls {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 520px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+            border-radius: 16px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            z-index: 50;
+        }
+
+        .ctrl-btn {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn.active {
+            background: var(--accent);
+            color: #FFFFFF;
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-top">
+                <div class="brand-container">
+                    <!-- Logo Majelis Dzikir 517 di Header -->
+                    <img src="logo.jpg" alt="Logo Majelis Dzikir 517" class="brand-logo" onerror="this.style.display='none'">
+                    <div>
+                        <h1 class="app-title">Majelis Dzikir 517</h1>
+                        <p class="app-subtitle">Kumpulan Doa & Dzikir Pilihan</p>
+                    </div>
+                </div>
+                <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Gelap</button>
+            </div>
+            <nav class="nav-pills">
+                <a href="#pembuka" class="nav-pill">Pembuka</a>
+                <a href="#tawasul" class="nav-pill">Tawasul & Dzikir</a>
+                <a href="#asmaul-husna" class="nav-pill">Asmaul Husna</a>
+                <a href="#munajat" class="nav-pill">Munajat & Ayat</a>
+                <a href="#penutup" class="nav-pill">Shalawat & Doa</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- BAGIAN 1: PEMBUKA -->
+        <div id="pembuka" class="section-divider">
+            <h2>1. Pembuka (Ta'awudz & Basmalah)</h2>
+        </div>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">01 • Ta'awudz</span></div>
+            <p class="arabic">أَعُوْذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ</p>
+            <p class="latin">A'uudzubillaahi minasy-syaythoonirrojiim</p>
+            <div class="translation">Aku berlindung kepada Allah swt dari godaan syaitan yang terkutuk.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">02 • Basmalah</span></div>
+            <p class="arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيْمِ</p>
+            <p class="latin">Bismillaahirrohmaanirrohiim</p>
+            <div class="translation">Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.</div>
+        </article>
+
+        <!-- BAGIAN 2: TAWASUL & DZIKIR -->
+        <div id="tawasul" class="section-divider">
+            <h2>2. Tawasul & Kalimat Thayyibah</h2>
+        </div>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">03</span></div>
+            <p class="arabic">لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَّسُوْلُ اللهِ</p>
+            <p class="latin">Laa ilaaha illaallaah Muhammadurrosuulullaah</p>
+            <div class="translation">Tiada tuhan selain Allah swt, Nabi Muhammad utusan Allah swt.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">04</span></div>
+            <p class="arabic">
+                لَا إِلَهَ إِلَّا اللهُ الْمَلِكُ الْحَقُّ الْمُبِينُ مُحَمَّدٌ رَّسُوْلُ اللهِ صَادِقُ الْوَعْدِ الْأَمِينُ لَمْ يَلِدْ سُبْحَانَ اللَّهِ وَلَمْ يُولَدْ وَاحِدُ اللهِ لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ
+            </p>
+            <p class="latin">
+                Laa ilaaha illaallaahul malikul haqqulmubiin Muhammadurrosuulullaah shoodiqul wa'dil-amiin, lam yalid subhaanallaah wa lam yuulad waahidullaah, laa ilaaha illaa anta subhaanaka innii kuntu minadzh-dzhoolimiin.
+            </p>
+            <div class="translation">
+                Tiada Tuhan selain Allah Yang Maha Merajai Kebenaran Yang Nyata, Nabi Muhammad utusan Allah swt pembawa kebenaran janji yang terpercaya. Maha Suci Allah swt tidak beranak dan Maha Esa Allah swt tidak pula diperanakkan. Tiada Tuhan selain Engkau, Maha Suci Engkau ya Allah, sesungguhnya aku adalah termasuk dari orang yang membuat zalim.
+            </div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">05</span></div>
+            <p class="arabic">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ</p>
+            <p class="latin">Subhaanallaah wabihamdihi subhaanallaahil 'adzhiim</p>
+            <div class="translation">Maha Suci Allah swt dengan segala puji bagi-Nya, Maha Suci Allah swt yang Maha Agung.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">06</span></div>
+            <p class="arabic">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيْلُ نِعْمَ الْمَوْلَى وَنِعْمَ النَّصِيرُ</p>
+            <p class="latin">Hasbunallaah wani'mal wakiil ni'mal mawlaa wani'man nashiir</p>
+            <div class="translation">Cukup Allah swt menjadi penolong bagi kami dan Allah swt adalah sebaik-baik pelindung.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">07</span></div>
+            <p class="arabic">يَا حَفِيْظُ يَا نَصِيرُ يَا وَكِيْلُ يَا اللَّهُ</p>
+            <p class="latin">Yaa Hafiidzhu Yaa Nashiir Yaa Wakiilu Yaa Allaah</p>
+            <div class="translation">Wahai Yang Maha Penjaga, wahai Yang Maha Penolong, wahai Yang Maha Pemelihara, wahai Allah swt.</div>
+        </article>
+
+        <!-- BAGIAN 3: ASMAUL HUSNA -->
+        <div id="asmaul-husna" class="section-divider">
+            <h2>3. Asmaul Husna</h2>
+        </div>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">08 • 99 Nama Allah</span></div>
+            <p class="arabic" style="text-align: center; margin-bottom: 8px;">أَسْمَاءُ الْحُسْنَى</p>
+            <p class="arabic" style="text-align: center; font-size: 1.55rem; margin-bottom: 12px;">
+                هُوَ اللهُ الَّذِي لَا إِلَهَ إِلَّا هُوَ الرَّحْمَنُ الرَّحِيمُ
+            </p>
+            <div class="asma-grid">
+                <div class="asma-item">الْمَلِكُ</div>
+                <div class="asma-item">الْقُدُّوسُ</div>
+                <div class="asma-item">السَّلَامُ</div>
+                <div class="asma-item">الْمُؤْمِنُ</div>
+                <div class="asma-item">الْمُهَيْمِنُ</div>
+                <div class="asma-item">الْعَزِيزُ</div>
+                <div class="asma-item">الْجَبَّارُ</div>
+                <div class="asma-item">الْمُتَكَبِّرُ</div>
+                <div class="asma-item">الْخَالِقُ</div>
+                <div class="asma-item">الْبَارِئُ</div>
+                <div class="asma-item">الْمُصَوِّرُ</div>
+                <div class="asma-item">الْغَفَّارُ</div>
+                <div class="asma-item">الْقَهَّارُ</div>
+                <div class="asma-item">الْوَهَّابُ</div>
+                <div class="asma-item">الرَّزَّاقُ</div>
+                <div class="asma-item">الْفَتَّاحُ</div>
+                <div class="asma-item">الْعَلِيمُ</div>
+                <div class="asma-item">الْقَابِضُ</div>
+                <div class="asma-item">الْبَاسِطُ</div>
+                <div class="asma-item">الْخَافِضُ</div>
+                <div class="asma-item">الرَّافِعُ</div>
+                <div class="asma-item">الْمُعِزُّ</div>
+                <div class="asma-item">الْمُذِلُّ</div>
+                <div class="asma-item">السَّمِيعُ</div>
+                <div class="asma-item">الْبَصِيرُ</div>
+                <div class="asma-item">الْحَكَمُ</div>
+                <div class="asma-item">الْعَدْلُ</div>
+                <div class="asma-item">اللَّطِيفُ</div>
+                <div class="asma-item">الْخَبِيرُ</div>
+                <div class="asma-item">الْحَلِيمُ</div>
+                <div class="asma-item">الْعَظِيمُ</div>
+                <div class="asma-item">الْغَفُورُ</div>
+                <div class="asma-item">الشَّكُورُ</div>
+                <div class="asma-item">الْعَلِيُّ</div>
+                <div class="asma-item">الْكَبِيرُ</div>
+                <div class="asma-item">الْحَفِيظُ</div>
+                <div class="asma-item">الْمُقِيتُ</div>
+                <div class="asma-item">الْحَسِيبُ</div>
+                <div class="asma-item">الْجَلِيلُ</div>
+                <div class="asma-item">الْكَرِيمُ</div>
+                <div class="asma-item">الرَّقِيبُ</div>
+                <div class="asma-item">الْمُجِيبُ</div>
+                <div class="asma-item">الْوَاسِعُ</div>
+                <div class="asma-item">الْحَكِيمُ</div>
+                <div class="asma-item">الْوَدُودُ</div>
+                <div class="asma-item">الْمَجِيدُ</div>
+                <div class="asma-item">الْبَاعِثُ</div>
+                <div class="asma-item">الشَّهِيدُ</div>
+                <div class="asma-item">الْحَقُّ</div>
+                <div class="asma-item">الْوَكِيلُ</div>
+                <div class="asma-item">الْقَوِيُّ</div>
+                <div class="asma-item">الْمَتِينُ</div>
+                <div class="asma-item">الْوَلِيُّ</div>
+                <div class="asma-item">الْحَمِيدُ</div>
+                <div class="asma-item">الْمُحْصِي</div>
+                <div class="asma-item">الْمُبْدِئُ</div>
+                <div class="asma-item">الْمُعِيدُ</div>
+                <div class="asma-item">الْمُحْيِي</div>
+                <div class="asma-item">الْمُمِيتُ</div>
+                <div class="asma-item">الْحَيُّ</div>
+                <div class="asma-item">الْقَيُّومُ</div>
+                <div class="asma-item">الْوَاجِدُ</div>
+                <div class="asma-item">الْمَاجِدُ</div>
+                <div class="asma-item">الْوَاحِدُ</div>
+                <div class="asma-item">الْأَحَدُ</div>
+                <div class="asma-item">الصَّمَدُ</div>
+                <div class="asma-item">الْقَادِرُ</div>
+                <div class="asma-item">الْمُقْتَدِرُ</div>
+                <div class="asma-item">الْمُقَدِّمُ</div>
+                <div class="asma-item">الْمُؤَخِّرُ</div>
+                <div class="asma-item">الْأَوَّلُ</div>
+                <div class="asma-item">الْآخِرُ</div>
+                <div class="asma-item">الظَّاهِرُ</div>
+                <div class="asma-item">الْبَاطِنُ</div>
+                <div class="asma-item">الْوَالِي</div>
+                <div class="asma-item">الْمُتَعَالِي</div>
+                <div class="asma-item">الْبَرُّ</div>
+                <div class="asma-item">التَّوَّابُ</div>
+                <div class="asma-item">الْمُنْتَقِمُ</div>
+                <div class="asma-item">الْعَفُوُّ</div>
+                <div class="asma-item">الرَّؤُوفُ</div>
+                <div class="asma-item">مَالِكُ الْمُلْكِ</div>
+                <div class="asma-item">ذُو الْجَلَالِ وَالْإِكْرَامِ</div>
+                <div class="asma-item">الْمُقْسِطُ</div>
+                <div class="asma-item">الْجَامِعُ</div>
+                <div class="asma-item">الْغَنِيُّ</div>
+                <div class="asma-item">الْمُغْنِي</div>
+                <div class="asma-item">الْمَانِعُ</div>
+                <div class="asma-item">الضَّارُّ</div>
+                <div class="asma-item">النَّافِعُ</div>
+                <div class="asma-item">النُّورُ</div>
+                <div class="asma-item">الْهَادِي</div>
+                <div class="asma-item">الْبَدِيعُ</div>
+                <div class="asma-item">الْبَاقِي</div>
+                <div class="asma-item">الْوَارِثُ</div>
+                <div class="asma-item">الرَّشِيدُ</div>
+                <div class="asma-item">الصَّبُورُ</div>
+            </div>
+        </article>
+
+        <!-- BAGIAN 4: MUNAJAT & AYAT PILIHAN -->
+        <div id="munajat" class="section-divider">
+            <h2>4. Munajat & Ayat Pilihan</h2>
+        </div>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">09</span></div>
+            <p class="arabic">يَا حَيُّ يَا قَيُّوْمُ</p>
+            <p class="latin">Yaa Hayyu Yaa Qoyyuum</p>
+            <div class="translation">Wahai Yang Maha Hidup, Wahai Yang Maha Berdiri Sendiri (Yang Maha Mengatur).</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">10</span></div>
+            <p class="arabic">يَا رَحْمَنُ يَا رَحِيمُ</p>
+            <p class="latin">Yaa Rohmaan Yaa Rohiim</p>
+            <div class="translation">Wahai Yang Maha Pengasih, Wahai Yang Maha Penyayang.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">11</span></div>
+            <p class="arabic">يَا مَلِكُ الْقُدُّوْسُ</p>
+            <p class="latin">Yaa Malikulqudduus</p>
+            <div class="translation">Wahai Yang Maha Raja Yang Maha Suci.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">12</span></div>
+            <p class="arabic">يَا كَثِيرُ يَا مُنْتَهَى</p>
+            <p class="latin">Yaa Katsiiru Yaa Muntahaa</p>
+            <div class="translation">Wahai Yang Maha Tak Terhingga.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">13</span></div>
+            <p class="arabic">يَا عَلِيُّ يَا عَظِيمُ</p>
+            <p class="latin">Yaa 'Aliyyu Yaa 'Adzhiim</p>
+            <div class="translation">Wahai Yang Maha Luhur, Wahai Yang Maha Agung.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">14</span></div>
+            <p class="arabic">يَا كَافِي يَا مُغْنِي</p>
+            <p class="latin">Yaa Kaafii Yaa Mughnii</p>
+            <div class="translation">Wahai Yang Maha Mencukupi, Wahai Yang Maha Mengkayakan.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">15</span></div>
+            <p class="arabic">يَا فَتَّاحُ يَا رَزَّاقُ</p>
+            <p class="latin">Yaa Fattaahu Yaa Rozaaq</p>
+            <div class="translation">Wahai Yang Maha Pembuka, Wahai Yang Maha Pemberi Rizqi.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">16</span></div>
+            <p class="arabic">يَا اللَّهُ يَا لَطِيفُ يَا اللَّهُ يَا خَبِيْرُ</p>
+            <p class="latin">Yaa Allaahu Yaa Lathiif Yaa Allaahu Yaa Khobiir</p>
+            <div class="translation">Wahai Allah swt, Wahai Yang Maha Lembut, Wahai Allah swt, Wahai Yang Maha Mengetahui.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">17</span><span class="doa-ref">QS. Al-An'am: 103</span></div>
+            <p class="arabic">لَا تُدْرِكُهُ الْأَبْصَارُ وَهُوَ يُدْرِكُ الْأَبْصَارَ ۖ وَهُوَ اللَّطِيفُ الْخَبِيرُ</p>
+            <p class="latin">Laa tudrikuhul abshooru wa huwa yudrikul-abshooro wa huwallathiiful khobiir</p>
+            <div class="translation">Dia tidak dapat dicapai oleh penglihatan mata, sedang Dia dapat melihat segala yang kelihatan dan Dialah Yang Maha Halus lagi Maha Mengetahui.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">18</span></div>
+            <p class="arabic">يَا لَطِيْفُ</p>
+            <p class="latin">Yaa Lathiif</p>
+            <div class="translation">Wahai Yang Maha Lembut.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">19</span><span class="doa-ref">QS. Al-Mulk: 14</span></div>
+            <p class="arabic">أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ</p>
+            <p class="latin">Alaa ya'lamu man kholaqo wa huwallathiiful khobiir</p>
+            <div class="translation">Apakah Allah Yang menciptakan itu tidak mengetahui (yang kamu lahirkan/terang-terangan atau rahasiakan); dan Dia Maha Halus lagi Maha Mengetahui?</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">20</span></div>
+            <p class="arabic">يَا اللَّهُ يَا قَدِيمُ</p>
+            <p class="latin">Yaa Allaahu Yaa Qadiim</p>
+            <div class="translation">Wahai Allah swt, Wahai Yang Maha Pendahulu.</div>
+            <div class="triple-grid">
+                <div class="triple-box">
+                    <div class="ar">بَرْهَيُوْلَا</div>
+                    <div class="lt">Barhayuulaa</div>
+                </div>
+                <div class="triple-box">
+                    <div class="ar">غَلْمَشٍ</div>
+                    <div class="lt">Gholmasyin</div>
+                </div>
+                <div class="triple-box">
+                    <div class="ar">بِرْهَتِيْهِ كَرِيْرٍ تَتْلِيْهِ</div>
+                    <div class="lt">Birhatiihin Kariirin Tatliihin</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">21</span></div>
+            <p class="arabic">بِسْمِ اللَّهِ رَبِّ الْأَرْضِ وَالسَّمَاءِ</p>
+            <p class="latin">Bismillaahi robbil ardhi wassamaa</p>
+            <div class="translation">Dengan menyebut nama Allah swt Tuhan bumi dan langit.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">22</span></div>
+            <p class="arabic">بِسْمِ اللَّهِ خَيْرِ الْأَسْمَاءِ فِي الْأَرْضِ وَفِي السَّمَاءِ</p>
+            <p class="latin">Bismillaahi khoiril asmaai fil ardhi wafissamaa</p>
+            <div class="translation">Dengan menyebut nama Allah swt sebaik-baiknya asma di bumi dan di langit.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">23</span></div>
+            <p class="arabic">بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
+            <p class="latin">Bismillaahilladzii laa yadhurru ma'asmihii syay-un fil ardhi wa laa fissamaa-i wa huwassamii'ul 'aliim</p>
+            <div class="translation">Dengan menyebut nama Allah swt Yang bersama nama-Nya sesuatu apapun tidak akan celaka di bumi dan di langit. Dialah Maha Mendengar lagi Maha Mengetahui.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">24</span></div>
+            <p class="arabic">نَصِيرٌ دَوَاءٌ قَدِيرٌ أَمِينٌ يَا رَبَّ الْعَالَمِينَ</p>
+            <p class="latin">Nashiirun dawaaun qodiirun amiinun Yaa Robbal 'aalamiin</p>
+            <div class="translation">Maha Penolong, Maha Pengobati, Maha Berkuasa, Maha Pemberi Aman, Wahai Tuhan semesta alam.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">25</span></div>
+            <p class="arabic">يَا نَصِيرُ يَا قَدِيرُ يَا أَمِينُ يَا رَبَّ الْعَالَمِينَ</p>
+            <p class="latin">Yaa Nashiiru Yaa Qodiiru Yaa Amiinu Yaa Robbal 'aalamiin</p>
+            <div class="translation">Wahai Yang Maha Penolong, Wahai Yang Maha Berkuasa, Wahai Yang Maha Pemberi Aman, Wahai Tuhan semesta alam.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">26</span></div>
+            <p class="arabic">
+                اللَّهُ جَبَّارُ اللَّهُ جَدِيرُ • يَا جَبَّارُ اللَّهِ يَا جَدِيرُ الله • اللَّهُ جَبَّارُ • يَا جَبَّارُ
+            </p>
+            <p class="latin">
+                Allaahu jabbaar Allaahu jaddiir • Yaa jabbaarullaah Yaa jaddiirullaah • Allaahu jabbaar • Yaa jabbaar
+            </p>
+            <div class="translation">Allah swt Maha Perkasa, Wahai Allah swt Yang Maha Perkasa.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">27</span><span class="doa-ref">QS. Ar-Ra'd: 31 & An-Naml: 30-31</span></div>
+            <p class="arabic">
+                وَلَوْ أَنَّ قُرْآنًا سُيِّرَتْ بِهِ الْجِبَالُ أَوْ قُطِعَتْ بِهِ الْأَرْضُ أَوْ كُلِّمَ بِهِ الْمَوْتَى ۗ بَلْ لِلَّهِ الْأَمْرُ جَمِيعًا ... إِنَّهُ مِنْ سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ أَلَّا تَعْلُوا عَلَيَّ وَأْتُونِي مُسْلِمِينَ شَرَاهَيًا بَرْهُوْتًا
+            </p>
+            <p class="latin">
+                Walaw anna qur'aanan suyyirot bihil jibaalu aw quththi'at bihil ardhu aw kullima bihil mawtaa, bal lillaahil amru jamii'aa. Innahuu min sulaimaana wa innahuu bismillaahirrohmaanirrohiim, allaa ta'luu 'alayya wa'tuunii muslimiin syaroohayan barhuutaa.
+            </p>
+            <div class="translation">
+                Dan sekiranya ada suatu bacaan (kitab suci) yang dengan bacaan itu gunung-gunung dapat digoncangkan atau bumi jadi terbelah atau oleh karenanya orang-orang yang sudah mati dapat berbicara, (tentulah Al-Qur'an itulah dia). Sebenarnya segala urusan itu adalah kepunyaan Allah. Sesungguhnya surat itu dari Sulaiman dan sesungguhnya (isi)nya: "Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang. Bahwa janganlah kamu sekalian berlaku sombong terhadapku dan datanglah kepadaku sebagai orang-orang yang berserah diri."
+            </div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">28</span><span class="doa-ref">QS. An-Nisa: 148</span></div>
+            <p class="arabic">لَّا يُحِبُّ اللَّهُ الْجَهْرَ بِالسُّوْءِ مِنَ الْقَوْلِ إِلَّا مَن ظُلِمَ ۚ وَكَانَ اللهُ سَمِيعًا عَلِيمًا</p>
+            <p class="latin">Laa yuhibbullaahul jahro bissuu-i minal qowli illaa man dzhulima wa kaanallaahu samii'an 'aliimaa</p>
+            <div class="translation">Allah tidak menyukai ucapan buruk, (yang diucapkan) dengan terus terang kecuali oleh orang yang dianiaya. Allah adalah Maha Mendengar lagi Maha Mengetahui.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">29</span><span class="doa-ref">QS. Yasin: 82</span></div>
+            <p class="arabic">
+                إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ • اللَّهُمَّ يَا وَهَّابُ هَبْ لِي عِلْمًا نَافِعًا وَرِزْقًا وَاسِعًا مُبَارَكًا كُنْ لِي مُسَهِّلًا
+            </p>
+            <p class="latin">
+                Innamaa amruhuu idzaa arooda syay-an an yaquula lahuu kun fayakuun. Allaahumma Yaa Wahhaab hablii 'ilman naafi'an wa rizqon waasi'an mubaarokan kun lii musahhilaa.
+            </p>
+            <div class="translation">
+                Sesungguhnya keadaan-Nya apabila Dia menghendaki sesuatu hanyalah berkata kepadanya: "Jadilah!" maka terjadilah ia. Ya Allah wahai Yang Maha Pemberi, berikanlah kepadaku ilmu yang bermanfaat dan rizki yang luas melimpah serta barokah, jadikanlah aku mendapatkannya dengan mudah.
+            </div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">30</span></div>
+            <p class="arabic">يَا سَمِيْعُ يَا بَصِيْرُ • يَا عَلَّامَ الْغُيُوبِ</p>
+            <p class="latin">Yaa Samii'u Yaa Bashiir • Yaa 'Allaamal ghuyuub</p>
+            <div class="translation">Wahai Yang Maha Mendengar, Wahai Yang Maha Melihat, Wahai Yang Maha Mengetahui segala yang ghaib.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">31</span><span class="doa-ref">QS. Al-Baqarah: 32</span></div>
+            <p class="arabic">سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ</p>
+            <p class="latin">Subhaanaka laa 'ilma lanaa illaa maa 'allamtanaa innaka antal 'aliimul hakiim</p>
+            <div class="translation">Mereka menjawab: "Maha Suci Engkau, tidak ada yang kami ketahui selain dari apa yang telah Engkau ajarkan kepada kami; sesungguhnya Engkaulah Yang Maha Mengetahui lagi Maha Bijaksana."</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">32 • Munajat Asma</span></div>
+            <p class="arabic">
+                يَا غَفَّارَ الذُّنُوْبِ • يَا سَتَّارَ الْعُيُوْبِ • يَا سَتَّارَ الْقَبِيحِ • يَا سَتَّارَ الْعَوْرَاتِ • يَا كَاشِفَ الْكُرُوبِ • يَا مُقَلِّبَ الْقُلُوْبِ • يَا مُنَوِّرَ الْقُلُوْبِ • يَا فَارِجَ الْهَمِّ • يَا كَاشِفَ الْغَمِّ • يَا قَابِلَ التَّوْبِ • يَا مُوْفِيَ الْعَهْدِ • يَا عَالِمَ السِّرِّ • يَا رَازِقَ الْأَنَامِ
+            </p>
+            <p class="latin">
+                Yaa Ghoffaarodz-dzunuub • Yaa Sattaarol 'uyuub • Yaa Sattaarol qobiih • Yaa Sattaarol 'awroot • Yaa Kaasyifal kuruub • Yaa Muqollibal quluub • Yaa Munawwirol quluub • Yaa Faarijal hamm • Yaa Kaasyifal ghomm • Yaa Qoobilat tawbi • Yaa Muufiyal 'ahdi • Yaa 'Aalimas sirri • Yaa Rooziqol anaam
+            </p>
+            <div class="translation">
+                Wahai Yang Maha Pengampun segala dosa, Wahai Yang Maha Penutup segala cela/aib, Wahai Yang Maha Penutup kejelekan/keburukan, Wahai Yang Maha Penutup aurat-aurat, Wahai Yang Maha Penyingkap segala musibah, Wahai Yang Maha Membolak-balikkan hati, Wahai Yang Maha Penerang hati, Wahai Yang Maha Membahagiakan duka, Wahai Yang Maha Menghilangkan derita, Wahai Yang Maha Menerima taubat, Wahai Yang Maha Memenuhi janji, Wahai Yang Maha Mengetahui rahasia, Wahai Yang Maha Memberi rizqi makhluk hidup.
+            </div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">33</span></div>
+            <p class="arabic">يَا حَنَّانُ يَا مَنَّانُ • يَا أَمَانَ الْخَائِفِينَ</p>
+            <p class="latin">Yaa Hannaanu Yaa Mannaanu • Yaa Amaanal khooifiin</p>
+            <div class="translation">Wahai Yang Maha Pengasih, Wahai Yang Maha Pemurah, Wahai Yang Maha Memberi Aman bagi orang-orang yang ketakutan.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">34</span></div>
+            <p class="arabic">يَا نُوْرَ النُّوْرِ يَا نُوْرَ كُلِّ نُورٍ يَا خَالِقَ النُّوْرِ يَا مَنْ لَّيْسَ كَمِثْلِهِ نُوْرٌ</p>
+            <p class="latin">Yaa Nuuronnuur Yaa Nuuro kulli nuur Yaa Khooliqonnuur Yaa Man laysa kamitslihii nuur</p>
+            <div class="translation">Wahai Yang Maha Cahaya di dalam cahaya, Wahai Yang Maha Cahaya di setiap cahaya, Wahai Yang Maha Pencipta cahaya, Wahai Yang Maha Cahaya yang tidak menyerupai cahaya.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">35</span></div>
+            <p class="arabic">يَا مَنْ لَّمْ يُؤَاخِذْ بِالْجَرِيرَةِ • يَا خَيْرَ النَّاصِرِينَ • يَا كَاشِفَ الْبَلَايَا</p>
+            <p class="latin">Yaa Man lam yu-aakhidz biljariiroh • Yaa Khoiron naashiriin • Yaa Kaasyifal balaayaa</p>
+            <div class="translation">Wahai Yang Maha Tidak Langsung Menghukum bagi yang berbuat kesalahan, Wahai Yang Maha Sebaik-baik Penolong, Wahai Yang Maha Penyingkap bencana/musibah.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">36</span></div>
+            <p class="arabic">يَا سَلَامُ • فَحَيِّنَا رَبَّنَا بِالسَّلَامِ سَلِّمْنَا مِنْ آفَاتِ الدُّنْيَا وَالْآخِرَةِ</p>
+            <p class="latin">Yaa Salaam • Fahayyinaa robbanaa bissalaam, sallimnaa min aafaatiddunyaa wal aakhiroh</p>
+            <div class="translation">Wahai Yang Maha Sejahtera. Maka hidupkanlah kami ya Tuhan kami dengan sejahtera, selamatkanlah kami dari kesusahan dunia dan akhirat.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">37</span></div>
+            <p class="arabic">يَا اللَّهُ يَا فَتَّاحُ • افْتَحْ لَنَا أَبْوَابَ الْخَيْرِ</p>
+            <p class="latin">Yaa Allaahu Yaa Fattaah • Iftah lanaa abwaabal khoir</p>
+            <div class="translation">Wahai Allah swt, Wahai Yang Maha Pembuka. Bukakanlah untuk kami pintu-pintu kebaikan.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">38</span><span class="doa-ref">QS. Al-A'raf: 54</span></div>
+            <p class="arabic">
+                بِتَكِهِ بِتَكْفَالٍ بِسِرِّ حُرُوفِهَا بِأَهْيَالٍ مِمَيَالٍ بِهِ نُوْرِ أَشْرَقَتْ • أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ ۗ تَبَارَكَ اللهُ رَبُّ الْعَالَمِينَ
+            </p>
+            <p class="latin">
+                Bitakihin bitakfaalin bisirri huruufihaa bi ahyaalin mimayaalin bihii nuuri asyroqot • Alaa lahul kholqu wal amru tabaarokallaahu robbul 'aalamiin
+            </p>
+            <div class="translation">Ingatlah, menciptakan dan memerintah hanyalah hak Allah. Maha Suci Allah, Tuhan semesta alam.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">39</span><span class="doa-ref">QS. At-Taubah: 128-129 & Doa Perlindungan</span></div>
+            <p class="arabic">
+                لَقَدْ جَاءَكُمْ رَسُولٌ مِّنْ أَنفُسِكُمْ عَزِيزٌ عَلَيْهِ مَا عَنِتُّمْ حَرِيصٌ عَلَيْكُم بِالْمُؤْمِنِينَ رَءُوفٌ رَّحِيمٌ ﴿١٢٨﴾ فَإِن تَوَلَّوْا فَقُلْ حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ ﴿١٢٩﴾ بِسْمِ اللهِ الشَّافِي بِسْمِ اللهِ الْكَافِي بِسْمِ اللَّهِ الْمُعَافِي بِسْمِ اللَّهِ الْوَافِي بِسْمِ اللَّهِ رَبِّ السَّمَوَاتِ وَالْأَرْضِ بِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ العَلِيِّ العَظِيمِ
+            </p>
+            <p class="latin">
+                Laqod jaa-akum rosuulum min anfusikum 'aziizun 'alaihi maa 'anittum hariishun 'alaikum bilmu'miniina ro-uufur rohiim. Fa-in tawallaw faqul hasbiyallaahu laa ilaaha illaa huwa 'alayhi tawakkaltu wa huwa robbul 'arsyil 'adzhiim. Bismillaahisy-syaafii bismillaahil kaafii bismillaahil mu'aafii bismillaahil waafii bismillaahi robbis samaawaati wal ardhi bismillaahilladzii laa yadhurru ma'asmihii syay-un fil ardhi wa laa fissamaa-i wa huwassamii'ul 'aliim wa laa hawla wa laa quwwata illaa billaahil 'aliyyil 'adzhiim.
+            </p>
+            <div class="translation">
+                Sesungguhnya telah datang kepadamu seorang rasul dari kaummu sendiri, berat terasa olehnya penderitaanmu, sangat menginginkan (keimanan dan keselamatan) bagimu, amat belas kasihan lagi penyayang terhadap orang-orang mukmin. Jika mereka berpaling (dari keimanan), maka katakanlah: “Cukuplah Allah bagiku; tidak ada Tuhan selain Dia. Hanya kepada-Nya aku bertawakal dan Dia adalah Tuhan yang memiliki Arasy yang agung.” Dengan menyebut nama Allah swt lagi Maha Penyembuh, Dengan menyebut nama Allah swt lagi Maha Mencukupi, Dengan menyebut nama Allah swt lagi Maha Pemberi Kesehatan, Dengan menyebut nama Allah swt lagi Maha Memenuhi, Dengan menyebut nama Allah swt Yang bersama nama-Nya sesuatu apapun tidak akan celaka di bumi dan di langit. Dialah Maha Mendengar lagi Maha Mengetahui. Tidak ada daya dan upaya kecuali kepunyaan Allah swt Yang Maha Tinggi dan Maha Agung.
+            </div>
+        </article>
+
+        <!-- BAGIAN 5: PENUTUP -->
+        <div id="penutup" class="section-divider">
+            <h2>5. Nawaitu, Shalawat & Doa</h2>
+        </div>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">40 • Niat & Al-Fatihah</span></div>
+            <p class="arabic" style="text-align: center;">نَوَيْنَا • الْفَاتِحَةُ</p>
+            <p class="latin" style="text-align: center;">Nawaynaa • Al-Faatihah</p>
+            <div class="translation" style="text-align: center;">Kami berniat (membaca Surah Al-Fatihah).</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">41 • Shalawat</span><span class="doa-ref">QS. Al-Ahzab: 56</span></div>
+            <p class="arabic">إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّوْنَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا</p>
+            <p class="latin">Innallaaha wa malaa-ikatahuu yusholluuna 'alan nabiyyi yaa ayyuhalladziina aamanuu sholluu 'alaihi wasallimuu tasliimaa</p>
+            <div class="translation">Sesungguhnya Allah dan Malaikat-malaikat-Nya bershalawat untuk Nabi. Wahai orang-orang yang beriman, bershalawatlah kalian untuk Nabi dan ucapkanlah salam penghormatan kepadanya.</div>
+        </article>
+
+        <article class="doa-card">
+            <div class="doa-meta"><span class="doa-number">42 • Doa Penutup (دُعَاءُ)</span></div>
+            <p class="arabic">
+                لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ • لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ • لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ
+            </p>
+            <p class="latin">
+                Laa ilaaha illaallaahul 'adzhiimul haliim • Laa ilaaha illaallaahu robbul 'arsyil 'adzhiim • Laa ilaaha illaallaahu robbus samaawaati wa robbul ardhi wa robbul 'arsyil kariim
+            </p>
+            <div class="translation">
+                Tidak ada Tuhan selain Allah swt Yang Maha Agung lagi Maha Santun, Tidak ada Tuhan selain Allah swt Tuhan 'Arsy Yang Agung, Tidak ada Tuhan selain Allah swt Tuhan langit dan bumi, Tuhan arsy yang mulia.
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Floating Reader Controls -->
+    <div class="bottom-controls">
+        <button class="ctrl-btn" onclick="changeFontSize(-0.15)">A-</button>
+        <button class="ctrl-btn" onclick="changeFontSize(0.15)">A+</button>
+        <button class="ctrl-btn active" id="btnLatin" onclick="toggleLayer('latin', this)">Latin</button>
+        <button class="ctrl-btn active" id="btnTrans" onclick="toggleLayer('trans', this)">Arti</button>
+    </div>
+
+    <script>
+        let arabicFontSize = 1.85;
+
+        function changeFontSize(delta) {
+            arabicFontSize = Math.min(2.8, Math.max(1.3, arabicFontSize + delta));
+            document.documentElement.style.setProperty('--arabic-size', arabicFontSize.toFixed(2) + 'rem');
+        }
+
+        function toggleLayer(type, btn) {
+            if (type === 'latin') {
+                document.body.classList.toggle('hide-latin');
+            } else if (type === 'trans') {
+                document.body.classList.toggle('hide-trans');
+            }
+            btn.classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeToggle');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                btn.textContent = '🌙 Gelap';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                btn.textContent = '☀️ Terang';
+            }
+        }
+    </script>
+</body>
+</html>
